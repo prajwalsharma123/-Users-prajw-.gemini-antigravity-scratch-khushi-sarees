@@ -4,7 +4,14 @@ import { SESSION_COOKIE_NAME, verifySessionToken } from '@/lib/auth-edge'
 export async function proxy(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value
   const session = await verifySessionToken(token)
-  const isAuthPage = request.nextUrl.pathname.startsWith('/login')
+  const path = request.nextUrl.pathname
+  const isAuthPage = path.startsWith('/login')
+  const isPublicCustomerPortal =
+    path.startsWith('/bill') || /\.(png|jpg|jpeg|svg|ico|webp)$/i.test(path)
+
+  if (isPublicCustomerPortal) {
+    return NextResponse.next()
+  }
 
   if (!session && !isAuthPage) {
     const url = request.nextUrl.clone()

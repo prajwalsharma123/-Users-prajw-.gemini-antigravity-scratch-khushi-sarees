@@ -51,7 +51,7 @@ export function buildWhatsAppBillMessage(sale: any, settings: any, originUrl?: s
 
   if (originUrl) {
     lines.push(``)
-    lines.push(`View Bill: ${originUrl}/sales/${sale.id}`)
+    lines.push(`View Bill, PDF & All Purchases: ${originUrl}/bill/${sale.id}`)
   }
 
   lines.push(``)
