@@ -1,0 +1,1644 @@
+{
+  "users": [
+    {
+      "id": "7b4556dd-10bc-4953-bf4b-8e2a2692104c",
+      "name": "Khushi Sarees",
+      "email": "prajwalsharma6301@gmail.com",
+      "password_hash": "5b95e9edf7bba3bd98347ee705150136:0df1f1706c18e2c5cf3459adb458e8dab565727bf69e539a94e4dbe15c7a5b5b7074b35619e9ee28a1f5082e6791a66f77469494c494a457d44b998b8550e680",
+      "role": "owner",
+      "created_at": "2026-12-03T09:35:19.993Z",
+      "updated_at": "2026-12-03T09:35:19.993Z"
+    },
+    {
+      "id": "302a6cb7-46ba-4a4c-b0b3-48349bbdd49d",
+      "name": "MananSharma",
+      "email": "jithendersharma121@gmail.com",
+      "password_hash": "9a0d14fa4d796d83c0743d746ea99833:3433adeb6299a4f758cb4e70134a430cfa0485cfd548b4338d23259f918a9a3e7525e0755b2603b2dbed9c6df297d96328fd33ba57b8598c815a5e8a2ee5c82a",
+      "role": "owner",
+      "created_at": "2026-12-19T11:48:10.494Z",
+      "updated_at": "2026-12-19T11:48:10.494Z"
+    }
+  ],
+  "business_settings": [
+    {
+      "id": "1ffcf4ad-79f0-4647-bb4e-090e55e0ce89",
+      "name": "KHUSHI SAREES",
+      "address": "Main Road, Kothur",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "pincode": "",
+      "phone": "9010235773",
+      "email": "",
+      "gstin": "",
+      "financial_year_start": "2024-04-01",
+      "currency": "INR",
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-05T05:50:15.320Z",
+      "services": "Silk, Banarasi, Kanjivaram & Designer Sarees, Dresses, Kurtis, Leggings, Pants & T-Shirts",
+      "motto": "We Are Always Here For You — Quality Fashion & Trusted Value"
+    }
+  ],
+  "account_groups": [
+    {
+      "id": "dd775b52-bbae-4e63-b704-1d4f67f495ff",
+      "name": "Cash & Bank",
+      "type": "asset",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "898cde98-846a-465d-87d8-be5e51d79a34",
+      "name": "Accounts Receivable",
+      "type": "asset",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "8c1d68ba-600f-4ce9-b7c6-dad75133500d",
+      "name": "Inventory",
+      "type": "asset",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "ff84cc5b-3eae-486d-9d10-d724321ff927",
+      "name": "Fixed Assets",
+      "type": "asset",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "3739d895-3850-4d27-8410-2e31b3bc3ac3",
+      "name": "Accounts Payable",
+      "type": "liability",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "e239e929-f6ff-46f3-aac9-4359ac347045",
+      "name": "Loans",
+      "type": "liability",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "bb7f0305-5a20-4fae-82aa-c9882929fa45",
+      "name": "Tax Liabilities",
+      "type": "liability",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "2b42a04a-2ceb-46e2-a970-0e39784d05be",
+      "name": "Capital",
+      "type": "equity",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "86ffadaa-f75c-47eb-90e8-270b39330627",
+      "name": "Retained Earnings",
+      "type": "equity",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "461496c3-4a7c-4856-a5cf-1393f894d93c",
+      "name": "Sales Revenue",
+      "type": "income",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "38a2a99f-c91a-48c5-8148-e13644bfed4d",
+      "name": "Other Income",
+      "type": "income",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "ef5071b5-ec77-4343-914a-9d350e1a52e6",
+      "name": "Cost of Goods Sold",
+      "type": "expense",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "59c5594b-4742-481a-ae09-853557f9a6c8",
+      "name": "Operating Expenses",
+      "type": "expense",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "7e5b115b-9cac-43a5-babf-45073068b244",
+      "name": "Salary Expenses",
+      "type": "expense",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "0396fcf1-1190-4d12-864b-05b089dc3cfd",
+      "code": "1001",
+      "name": "Cash Account",
+      "group_id": "dd775b52-bbae-4e63-b704-1d4f67f495ff",
+      "type": "asset",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T10:42:25.734Z"
+    },
+    {
+      "id": "305ce291-ba4b-4c98-bd06-ea8bc33f6932",
+      "code": "1002",
+      "name": "Bank Account",
+      "group_id": "dd775b52-bbae-4e63-b704-1d4f67f495ff",
+      "type": "asset",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T10:19:21.369Z"
+    },
+    {
+      "id": "a54141e0-7ef2-4ed9-ba69-21075d31b2de",
+      "code": "1003",
+      "name": "UPI Account",
+      "group_id": "dd775b52-bbae-4e63-b704-1d4f67f495ff",
+      "type": "asset",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": -300,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-25T10:00:23.175Z"
+    },
+    {
+      "id": "d35a0262-a49a-4493-a42d-18acf8ec3a6e",
+      "code": "1100",
+      "name": "Accounts Receivable",
+      "group_id": "898cde98-846a-465d-87d8-be5e51d79a34",
+      "type": "asset",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T10:30:53.806Z"
+    },
+    {
+      "id": "36984b5b-7b8d-4a6e-8458-ec051351955f",
+      "code": "1200",
+      "name": "Inventory Account",
+      "group_id": "8c1d68ba-600f-4ce9-b7c6-dad75133500d",
+      "type": "asset",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T10:42:25.845Z"
+    },
+    {
+      "id": "1d7b515c-bfe6-487d-99dd-18008b3d731e",
+      "code": "2001",
+      "name": "Accounts Payable",
+      "group_id": "3739d895-3850-4d27-8410-2e31b3bc3ac3",
+      "type": "liability",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T09:54:30.704Z"
+    },
+    {
+      "id": "02e3c66f-8856-4f3d-b96e-a1a13bd9a870",
+      "code": "2100",
+      "name": "Output GST Payable",
+      "group_id": "bb7f0305-5a20-4fae-82aa-c9882929fa45",
+      "type": "liability",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T10:19:21.453Z"
+    },
+    {
+      "id": "654368f7-2360-453b-901d-97d7d120288b",
+      "code": "2200",
+      "name": "Input GST Credit",
+      "group_id": "bb7f0305-5a20-4fae-82aa-c9882929fa45",
+      "type": "asset",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T09:54:30.733Z"
+    },
+    {
+      "id": "b99c3197-23b1-4f8e-96c7-cbb25b85763c",
+      "code": "3001",
+      "name": "Capital Account",
+      "group_id": "2b42a04a-2ceb-46e2-a970-0e39784d05be",
+      "type": "equity",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T10:38:29.178Z"
+    },
+    {
+      "id": "e6023ce0-9f4a-4976-9abf-03fa4b6aec92",
+      "code": "4001",
+      "name": "Sales Revenue",
+      "group_id": "461496c3-4a7c-4856-a5cf-1393f894d93c",
+      "type": "income",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T10:42:25.772Z"
+    },
+    {
+      "id": "b4510a63-6343-4413-a925-c4f695af5ada",
+      "code": "4002",
+      "name": "Sales Returns",
+      "group_id": "461496c3-4a7c-4856-a5cf-1393f894d93c",
+      "type": "income",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T09:54:30.775Z"
+    },
+    {
+      "id": "05f46406-bb07-404b-b71a-32728417e3b5",
+      "code": "5001",
+      "name": "Cost of Goods Sold",
+      "group_id": "ef5071b5-ec77-4343-914a-9d350e1a52e6",
+      "type": "expense",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T10:42:25.808Z"
+    },
+    {
+      "id": "f45b0f60-57d3-4078-a498-4c589e68e5a7",
+      "code": "5100",
+      "name": "Purchase Account",
+      "group_id": "ef5071b5-ec77-4343-914a-9d350e1a52e6",
+      "type": "expense",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T09:54:30.803Z"
+    },
+    {
+      "id": "779c50a0-9382-411f-9ac8-2c1e3c1bbe7c",
+      "code": "5200",
+      "name": "Rent Expense",
+      "group_id": "59c5594b-4742-481a-ae09-853557f9a6c8",
+      "type": "expense",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T09:54:30.817Z"
+    },
+    {
+      "id": "c31c769d-43fc-4a7d-b4c9-059528343061",
+      "code": "5201",
+      "name": "Electricity Expense",
+      "group_id": "59c5594b-4742-481a-ae09-853557f9a6c8",
+      "type": "expense",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T09:54:30.830Z"
+    },
+    {
+      "id": "af27b49e-007f-4d39-b08e-c7b3db5181c5",
+      "code": "5202",
+      "name": "Salary Expense",
+      "group_id": "7e5b115b-9cac-43a5-babf-45073068b244",
+      "type": "expense",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 300,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-25T10:00:23.131Z"
+    },
+    {
+      "id": "e4aafd12-fc34-4c88-9832-81699e37d370",
+      "code": "5203",
+      "name": "Transportation Expense",
+      "group_id": "59c5594b-4742-481a-ae09-853557f9a6c8",
+      "type": "expense",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T09:54:30.859Z"
+    },
+    {
+      "id": "54dab8de-61cd-4623-ab03-7aaaee386ec2",
+      "code": "5204",
+      "name": "Packaging Expense",
+      "group_id": "59c5594b-4742-481a-ae09-853557f9a6c8",
+      "type": "expense",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T09:54:30.875Z"
+    },
+    {
+      "id": "02d93536-9dea-4391-a0b8-bd2f657defe7",
+      "code": "5205",
+      "name": "Maintenance Expense",
+      "group_id": "59c5594b-4742-481a-ae09-853557f9a6c8",
+      "type": "expense",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T09:54:30.888Z"
+    },
+    {
+      "id": "0e58fd91-3999-49b5-abe1-d6833a527a06",
+      "code": "5206",
+      "name": "Miscellaneous Expense",
+      "group_id": "59c5594b-4742-481a-ae09-853557f9a6c8",
+      "type": "expense",
+      "is_system": true,
+      "opening_balance": 0,
+      "current_balance": 0,
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z",
+      "updated_at": "2026-12-19T09:54:30.902Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "02b830b8-cb96-478b-a2a7-ebbfa060834b",
+      "name": "Silk Sarees",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "0ffa436c-2067-492b-8e39-f314b4336105",
+      "name": "Cotton Sarees",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "6fc03f5d-06ef-46f0-a2b0-1c1ebd32ff71",
+      "name": "Georgette Sarees",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "42640dc7-5154-40c7-b2e7-418207f6eac4",
+      "name": "Chiffon Sarees",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "7a10687d-7f8b-44e8-94dc-c437832cd4cf",
+      "name": "Banarasi Sarees",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "988f5d53-7945-48ae-88f3-def99ddd2bdb",
+      "name": "Kanjivaram Sarees",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "b4f39f7a-0a6b-449a-b22d-b900898cb5f1",
+      "name": "Designer Sarees",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "b960ef80-3510-4157-8319-6894a01cadc8",
+      "name": "Casual Sarees",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "3fefa4fc-8b6a-463d-8223-b9a16224fb93",
+      "name": "Party Wear",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "cdfa269f-ca27-48cd-9943-71ea1a9e5924",
+      "name": "Bridal Collection",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "79f32bca-925e-408f-b1f9-f12da6e1e559",
+      "name": "Dupattas",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "1d29fead-ebba-49d9-afdd-457434d9c860",
+      "name": "Dress Materials",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "d96d7a53-5531-4faf-9405-2cc55f9c838a",
+      "name": "Ready-made",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "99293350-19e7-415c-99d4-3216135446e4",
+      "name": "Other",
+      "description": null,
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "2217cbed-06b5-49b1-a1cc-e5648cb2a093",
+      "name": "Dresses",
+      "description": null,
+      "created_at": "2026-12-05T03:43:20.685Z"
+    },
+    {
+      "id": "8967a0da-8085-4b11-b1a4-8e5ec632e3f6",
+      "name": "Kurtis",
+      "description": null,
+      "created_at": "2026-12-05T03:43:20.687Z"
+    },
+    {
+      "id": "f45b3c0a-9279-4417-84c6-103ad7908c67",
+      "name": "Leggings",
+      "description": null,
+      "created_at": "2026-12-05T03:43:20.687Z"
+    },
+    {
+      "id": "043ca739-9f93-4bcc-88fd-2ee947d783a0",
+      "name": "Pants",
+      "description": null,
+      "created_at": "2026-12-05T03:43:20.687Z"
+    },
+    {
+      "id": "16885580-70ba-453d-b391-58bc6076ef61",
+      "name": "T-Shirts",
+      "description": null,
+      "created_at": "2026-12-05T03:43:20.687Z"
+    }
+  ],
+  "expense_categories": [
+    {
+      "id": "9bd99b41-bbf0-496e-9ac6-7bc2a97a8814",
+      "name": "Shop Rent",
+      "account_code": "5200",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "6292da6a-9d30-4a0d-b99e-54961ac9b2ea",
+      "name": "Electricity",
+      "account_code": "5201",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "c9fdf580-4371-4fa6-bf64-8989ea882213",
+      "name": "Employee Salaries",
+      "account_code": "5202",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "223d1435-0480-477e-ad53-8ff9471aa283",
+      "name": "Transportation",
+      "account_code": "5203",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "7f3e74aa-2bc5-448d-bb73-445206afa646",
+      "name": "Packaging",
+      "account_code": "5204",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "f6ac0997-2e53-4dc8-8f40-082fabf1765e",
+      "name": "Maintenance",
+      "account_code": "5205",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    },
+    {
+      "id": "accd33b7-edf2-4a36-a617-9ae26734620b",
+      "name": "Miscellaneous",
+      "account_code": "5206",
+      "created_at": "2026-12-03T09:34:32.404Z"
+    }
+  ],
+  "customers": [],
+  "suppliers": [],
+  "employees": [
+    {
+      "id": "c525d0a0-933e-48f6-9789-427cb535ef0d",
+      "name": "MANAN SHARMA",
+      "phone": "6301671042",
+      "designation": "ACCOUNTANT",
+      "monthly_salary": 500,
+      "joining_date": "2026-12-05",
+      "address": "",
+      "created_at": "2026-12-05T05:30:00.793Z",
+      "updated_at": "2026-12-05T05:30:00.793Z",
+      "advance_balance": 0,
+      "is_active": true
+    },
+    {
+      "id": "a71559f4-60f6-4247-8807-6c164b6cc47b",
+      "name": "RAKESH ",
+      "phone": "6814052154",
+      "designation": "SALESPERSON",
+      "monthly_salary": 12500,
+      "joining_date": "2026-12-05",
+      "address": "",
+      "created_at": "2026-12-05T07:01:13.227Z",
+      "updated_at": "2026-12-05T07:01:13.227Z",
+      "advance_balance": 0,
+      "is_active": true
+    }
+  ],
+  "products": [
+    {
+      "id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "sku": "KS-001",
+      "name": "FIRST BABY",
+      "category_id": "d96d7a53-5531-4faf-9405-2cc55f9c838a",
+      "fabric": null,
+      "design": null,
+      "color": null,
+      "description": null,
+      "purchase_price": 950,
+      "selling_price": 1150,
+      "gst_rate": 0,
+      "opening_stock": 10,
+      "current_stock": 22,
+      "min_stock_alert": 5,
+      "unit": "PCS",
+      "is_active": true,
+      "created_at": "2026-12-03T09:47:43.669Z",
+      "updated_at": "2026-12-19T10:22:20.563Z",
+      "barcode": "KS-001",
+      "mrp": 1350,
+      "discount_percent": 15
+    },
+    {
+      "id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "sku": "DDSU",
+      "name": "LAXMI PATTI SAREE",
+      "category_id": "3fefa4fc-8b6a-463d-8223-b9a16224fb93",
+      "fabric": "PURE FANCY",
+      "design": null,
+      "color": "MULTI",
+      "description": null,
+      "purchase_price": 2345,
+      "selling_price": 2850,
+      "gst_rate": 5,
+      "opening_stock": 15,
+      "current_stock": 15,
+      "min_stock_alert": 5,
+      "unit": "PCS",
+      "is_active": true,
+      "created_at": "2026-12-03T10:07:49.578Z",
+      "updated_at": "2026-12-19T10:30:53.762Z"
+    },
+    {
+      "id": "3720390d-17dc-496a-a5b8-0052b42d8567",
+      "sku": "MIL-857261",
+      "barcode": "MIL-857261",
+      "name": "MILTON SUMMER T SHIRT",
+      "category_id": "16885580-70ba-453d-b391-58bc6076ef61",
+      "fabric": "COTTON",
+      "design": null,
+      "color": "MULTICOLOUR",
+      "description": null,
+      "purchase_price": 185,
+      "mrp": 315,
+      "discount_percent": 15,
+      "selling_price": 260,
+      "gst_rate": 0,
+      "opening_stock": 20,
+      "current_stock": 20,
+      "min_stock_alert": 5,
+      "unit": "PCS",
+      "is_active": true,
+      "created_at": "2026-12-05T03:54:17.263Z",
+      "updated_at": "2026-12-05T05:36:21.981Z"
+    },
+    {
+      "id": "c883f6e8-f066-4b9d-86f9-951e487d3127",
+      "sku": "MIL-7594646",
+      "barcode": "MIL-7594646",
+      "name": "MILTON PANTS",
+      "purchase_price": 185,
+      "mrp": 295,
+      "selling_price": 250,
+      "gst_rate": 0,
+      "opening_stock": 0,
+      "current_stock": 11,
+      "min_stock_alert": 5,
+      "unit": "PCS",
+      "is_active": true,
+      "created_at": "2026-12-05T04:49:35.968Z",
+      "updated_at": "2026-12-06T13:23:59.333Z",
+      "discount_percent": 15,
+      "category_id": null,
+      "fabric": null,
+      "design": null,
+      "color": null,
+      "description": null
+    },
+    {
+      "id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "sku": "MIL-7603713",
+      "barcode": "MIL-7603713",
+      "name": "MILTON HOODY",
+      "purchase_price": 310,
+      "mrp": 465,
+      "selling_price": 390,
+      "gst_rate": 0,
+      "opening_stock": 0,
+      "current_stock": 19,
+      "min_stock_alert": 5,
+      "unit": "PCS",
+      "is_active": true,
+      "created_at": "2026-12-05T04:49:36.054Z",
+      "updated_at": "2026-12-19T10:42:25.689Z",
+      "discount_percent": 15,
+      "category_id": null,
+      "fabric": null,
+      "design": null,
+      "color": null,
+      "description": null
+    }
+  ],
+  "inventory_movements": [
+    {
+      "id": "e7bc5759-efe9-45fc-a8f0-c7894d10aa47",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "deb33d54-8c86-476d-b285-6c67e01776e7",
+      "reference_type": "sale",
+      "created_at": "2026-12-03T09:49:02.928Z",
+      "updated_at": "2026-12-03T09:49:02.928Z"
+    },
+    {
+      "id": "cac333a3-07e5-4ffc-8e5e-2c4641239e87",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -2,
+      "reference_id": "57b38f1f-150f-4ea6-aafd-204309a3dc4e",
+      "reference_type": "sale",
+      "created_at": "2026-12-03T10:13:48.798Z",
+      "updated_at": "2026-12-03T10:13:48.798Z"
+    },
+    {
+      "id": "7b2cbe60-af0d-4e49-8741-af7e6af73cdb",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale",
+      "quantity": -2,
+      "reference_id": "57b38f1f-150f-4ea6-aafd-204309a3dc4e",
+      "reference_type": "sale",
+      "created_at": "2026-12-03T10:13:48.849Z",
+      "updated_at": "2026-12-03T10:13:48.849Z"
+    },
+    {
+      "id": "81c8eb98-cbac-4afc-85eb-10340a41c7a9",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "purchase",
+      "quantity": 1,
+      "reference_id": "397cf419-21a4-46ec-a4fa-536e1b809aab",
+      "reference_type": "purchase",
+      "created_at": "2026-12-03T10:17:08.083Z",
+      "updated_at": "2026-12-03T10:17:08.083Z"
+    },
+    {
+      "id": "1288ab77-8e8a-4ee8-ae4e-e6dbc98f3248",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -2,
+      "reference_id": "415d2c1a-1dc4-4462-ae17-c5beb40218d6",
+      "reference_type": "sale",
+      "created_at": "2026-12-03T12:14:23.724Z",
+      "updated_at": "2026-12-03T12:14:23.724Z"
+    },
+    {
+      "id": "82a117a8-fe66-4f53-85ed-6403d6a1b994",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 2,
+      "reference_id": "57b38f1f-150f-4ea6-aafd-204309a3dc4e",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T03:34:26.380Z",
+      "updated_at": "2026-12-05T03:34:26.380Z"
+    },
+    {
+      "id": "7a7b766c-a535-4226-9674-482acfae953e",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale_reversal",
+      "quantity": 2,
+      "reference_id": "57b38f1f-150f-4ea6-aafd-204309a3dc4e",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T03:34:26.419Z",
+      "updated_at": "2026-12-05T03:34:26.419Z"
+    },
+    {
+      "id": "02a122ed-0ca6-43f3-befd-45f72301d925",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "deb33d54-8c86-476d-b285-6c67e01776e7",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T03:34:33.543Z",
+      "updated_at": "2026-12-05T03:34:33.543Z"
+    },
+    {
+      "id": "d3ca1fef-be61-4ae7-8168-8fce1741bb03",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 2,
+      "reference_id": "415d2c1a-1dc4-4462-ae17-c5beb40218d6",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T03:34:38.431Z",
+      "updated_at": "2026-12-05T03:34:38.431Z"
+    },
+    {
+      "id": "8ca8ff37-e2a5-45f3-9ba8-f240e27f24eb",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "c877ff1a-c2a3-44d7-8bd5-d050c44e1052",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T03:47:22.076Z",
+      "updated_at": "2026-12-05T03:47:22.076Z"
+    },
+    {
+      "id": "9170741d-88e5-4db9-88df-2e365962d4e8",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "c877ff1a-c2a3-44d7-8bd5-d050c44e1052",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T03:50:42.392Z",
+      "updated_at": "2026-12-05T03:50:42.392Z"
+    },
+    {
+      "id": "a3f57b26-3aa2-4393-a118-0970c3db8214",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "f9a78602-2c4f-4bbe-98ad-031d83be432e",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:09:15.783Z",
+      "updated_at": "2026-12-05T04:09:15.783Z"
+    },
+    {
+      "id": "2709df17-b19b-41d6-8b8c-81ca5a96c8a4",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "f9a78602-2c4f-4bbe-98ad-031d83be432e",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T04:17:39.925Z",
+      "updated_at": "2026-12-05T04:17:39.925Z"
+    },
+    {
+      "id": "8d18bc16-c12a-437f-8e4b-b57f2bc1e002",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -10,
+      "reference_id": "63ecf116-19e0-4f8c-a9e5-b79c4602d4aa",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:20:23.364Z",
+      "updated_at": "2026-12-05T04:20:23.364Z"
+    },
+    {
+      "id": "130b0e07-f20b-46c0-b3bc-48dc16425139",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "23853d4f-e60a-4999-808c-ec28ee5373d8",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:32:49.616Z",
+      "updated_at": "2026-12-05T04:32:49.616Z"
+    },
+    {
+      "id": "f34d42c3-d94b-4eeb-9239-02d0f625f191",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "7ea76845-1152-453e-a542-55ca5d2de553",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:41:22.861Z",
+      "updated_at": "2026-12-05T04:41:22.861Z"
+    },
+    {
+      "id": "dbc1f52b-dd59-40b0-84dd-d7b6fee60793",
+      "product_id": "3720390d-17dc-496a-a5b8-0052b42d8567",
+      "movement_type": "sale",
+      "quantity": -3,
+      "reference_id": "804894cc-b057-4929-ae9b-0ac6ec1f55fa",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:44:57.578Z",
+      "updated_at": "2026-12-05T04:44:57.578Z"
+    },
+    {
+      "id": "3f5449b1-0dc6-439d-bff7-086827e48467",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "459d8d21-d64a-4f05-a166-e1efed551696",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:46:07.567Z",
+      "updated_at": "2026-12-05T04:46:07.567Z"
+    },
+    {
+      "id": "49062c36-2ccb-449c-a671-dec248ac49a2",
+      "product_id": "c883f6e8-f066-4b9d-86f9-951e487d3127",
+      "movement_type": "purchase",
+      "quantity": 15,
+      "reference_id": "790a8bda-a25d-4569-ba75-b53541d8d285",
+      "reference_type": "purchase",
+      "created_at": "2026-12-05T04:49:36.032Z",
+      "updated_at": "2026-12-05T04:49:36.032Z"
+    },
+    {
+      "id": "24825f25-11cf-48c6-bf33-add470cab442",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "purchase",
+      "quantity": 16,
+      "reference_id": "790a8bda-a25d-4569-ba75-b53541d8d285",
+      "reference_type": "purchase",
+      "created_at": "2026-12-05T04:49:36.113Z",
+      "updated_at": "2026-12-05T04:49:36.113Z"
+    },
+    {
+      "id": "fc15e636-9bb7-4e46-b324-fc58369726c6",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 10,
+      "reference_id": "63ecf116-19e0-4f8c-a9e5-b79c4602d4aa",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T04:53:27.577Z",
+      "updated_at": "2026-12-05T04:53:27.577Z"
+    },
+    {
+      "id": "7ed16791-2d85-41b0-b10b-f4117f924e0e",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "23853d4f-e60a-4999-808c-ec28ee5373d8",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T04:53:30.531Z",
+      "updated_at": "2026-12-05T04:53:30.531Z"
+    },
+    {
+      "id": "9403fa20-fa31-4d8a-b7e7-907e390141a0",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "7ea76845-1152-453e-a542-55ca5d2de553",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T04:53:33.494Z",
+      "updated_at": "2026-12-05T04:53:33.494Z"
+    },
+    {
+      "id": "b71178db-a34a-453b-ba95-59957adf0456",
+      "product_id": "3720390d-17dc-496a-a5b8-0052b42d8567",
+      "movement_type": "sale_reversal",
+      "quantity": 3,
+      "reference_id": "804894cc-b057-4929-ae9b-0ac6ec1f55fa",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T04:53:36.712Z",
+      "updated_at": "2026-12-05T04:53:36.712Z"
+    },
+    {
+      "id": "19cc5eae-1862-4c86-997a-5391481c18d9",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "459d8d21-d64a-4f05-a166-e1efed551696",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T04:53:39.544Z",
+      "updated_at": "2026-12-05T04:53:39.544Z"
+    },
+    {
+      "id": "5861146f-54b8-4e9a-87f3-1d79fbe3ca4b",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:55:43.503Z",
+      "updated_at": "2026-12-05T04:55:43.503Z"
+    },
+    {
+      "id": "24d2f5de-14e5-4c46-aa24-641c0faf801d",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:55:43.557Z",
+      "updated_at": "2026-12-05T04:55:43.557Z"
+    },
+    {
+      "id": "50b9dda0-c4e4-436b-b707-6602ebe5b553",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:55:43.615Z",
+      "updated_at": "2026-12-05T04:55:43.615Z"
+    },
+    {
+      "id": "440afcb7-70f8-4c3f-b81f-f35f1cbe9d4c",
+      "product_id": "c883f6e8-f066-4b9d-86f9-951e487d3127",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:55:43.675Z",
+      "updated_at": "2026-12-05T04:55:43.675Z"
+    },
+    {
+      "id": "5ec97805-7656-49f3-afad-7975a2aaf363",
+      "product_id": "3720390d-17dc-496a-a5b8-0052b42d8567",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:55:43.728Z",
+      "updated_at": "2026-12-05T04:55:43.728Z"
+    },
+    {
+      "id": "3321c11d-0fa7-47bd-8c26-dd94894560b0",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T04:55:43.783Z",
+      "updated_at": "2026-12-05T04:55:43.783Z"
+    },
+    {
+      "id": "76b7a803-e4d3-4ea4-9914-29e0459aa5d3",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T05:36:21.847Z",
+      "updated_at": "2026-12-05T05:36:21.847Z"
+    },
+    {
+      "id": "1ded24e1-410a-4947-8b6d-005bef427b22",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T05:36:21.887Z",
+      "updated_at": "2026-12-05T05:36:21.887Z"
+    },
+    {
+      "id": "40d09bcf-e81a-4b35-8be6-ee744ab5ce4d",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T05:36:21.924Z",
+      "updated_at": "2026-12-05T05:36:21.924Z"
+    },
+    {
+      "id": "7c711741-d1f5-4fef-85c3-07328a9346a3",
+      "product_id": "c883f6e8-f066-4b9d-86f9-951e487d3127",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T05:36:21.961Z",
+      "updated_at": "2026-12-05T05:36:21.961Z"
+    },
+    {
+      "id": "6a635e96-b034-48f8-b9ec-871be7db25ad",
+      "product_id": "3720390d-17dc-496a-a5b8-0052b42d8567",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T05:36:21.999Z",
+      "updated_at": "2026-12-05T05:36:21.999Z"
+    },
+    {
+      "id": "a1194165-628b-46ed-bf89-7d403bbac90e",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "65574e46-6176-433c-ac70-5372139afa65",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T05:36:22.035Z",
+      "updated_at": "2026-12-05T05:36:22.035Z"
+    },
+    {
+      "id": "1cd0d5d5-3f6b-450a-b756-810ffc4e2e9b",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "f1432009-c4dc-49c6-af80-1f031334453f",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T05:50:45.305Z",
+      "updated_at": "2026-12-05T05:50:45.305Z"
+    },
+    {
+      "id": "adb36e4e-e105-44cd-ab06-91118c9594bc",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "f1432009-c4dc-49c6-af80-1f031334453f",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T05:53:31.286Z",
+      "updated_at": "2026-12-05T05:53:31.286Z"
+    },
+    {
+      "id": "5f43263e-d641-4610-a9c1-d2d9c44438e7",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "0917a312-bee0-4130-817d-b74986fb3fb3",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T05:54:04.441Z",
+      "updated_at": "2026-12-05T05:54:04.441Z"
+    },
+    {
+      "id": "4860f998-94e2-472e-a125-f4079f38023e",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "0917a312-bee0-4130-817d-b74986fb3fb3",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T05:54:04.495Z",
+      "updated_at": "2026-12-05T05:54:04.495Z"
+    },
+    {
+      "id": "8cb52e3a-a793-4a5c-b9b1-e199574e0a33",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale",
+      "quantity": -2,
+      "reference_id": "0917a312-bee0-4130-817d-b74986fb3fb3",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T05:54:04.552Z",
+      "updated_at": "2026-12-05T05:54:04.552Z"
+    },
+    {
+      "id": "aaa72506-9c9b-4a37-9e73-f314039244eb",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "1794f207-ca17-45e3-916a-759a7cd4a2e0",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T06:58:25.590Z",
+      "updated_at": "2026-12-05T06:58:25.590Z"
+    },
+    {
+      "id": "63e85cb0-c8f8-4e48-84d2-7c3460d6be37",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "0917a312-bee0-4130-817d-b74986fb3fb3",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T07:12:24.402Z",
+      "updated_at": "2026-12-05T07:12:24.402Z"
+    },
+    {
+      "id": "00caa842-0187-4625-b5ac-8b8839e94587",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "0917a312-bee0-4130-817d-b74986fb3fb3",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T07:12:24.440Z",
+      "updated_at": "2026-12-05T07:12:24.440Z"
+    },
+    {
+      "id": "d12857d3-659b-4b82-82f0-519984b00cae",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale_reversal",
+      "quantity": 2,
+      "reference_id": "0917a312-bee0-4130-817d-b74986fb3fb3",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T07:12:24.478Z",
+      "updated_at": "2026-12-05T07:12:24.478Z"
+    },
+    {
+      "id": "fbf5f89b-4d17-44e9-997c-0cde3e137ac4",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "1794f207-ca17-45e3-916a-759a7cd4a2e0",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-05T07:12:27.987Z",
+      "updated_at": "2026-12-05T07:12:27.987Z"
+    },
+    {
+      "id": "ac97fc79-35f9-48be-a85a-a65ffc0a06a7",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "8a177033-7b50-4776-a4b7-9809cdb16078",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T08:24:12.888Z",
+      "updated_at": "2026-12-05T08:24:12.888Z"
+    },
+    {
+      "id": "6f9525e5-abbd-40cb-9276-5f6988f2f80f",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "2af66e4b-ed6b-4269-a0ec-2fedfb2e73ea",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T08:30:31.565Z",
+      "updated_at": "2026-12-05T08:30:31.565Z"
+    },
+    {
+      "id": "bb8386b0-f627-44a6-aaa6-453c09388675",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "6bc82b03-9e7f-419f-8670-81d1b1149e99",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T08:30:57.159Z",
+      "updated_at": "2026-12-05T08:30:57.159Z"
+    },
+    {
+      "id": "35bf237a-245e-4da7-85cb-95ae744a03f6",
+      "product_id": "c883f6e8-f066-4b9d-86f9-951e487d3127",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "5599be53-f04e-42ba-883c-4e50da2f54b4",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T08:35:49.973Z",
+      "updated_at": "2026-12-05T08:35:49.973Z"
+    },
+    {
+      "id": "b91f51f1-11cf-48f9-8732-3198053da48c",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "58a22f2a-9847-4e15-8125-9aae7341eafc",
+      "reference_type": "sale",
+      "created_at": "2026-12-05T12:14:01.509Z",
+      "updated_at": "2026-12-05T12:14:01.509Z"
+    },
+    {
+      "id": "38115470-c679-43fe-a3a5-b3f18ef6da49",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "6bc82b03-9e7f-419f-8670-81d1b1149e99",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-06T13:08:03.597Z",
+      "updated_at": "2026-12-06T13:08:03.597Z"
+    },
+    {
+      "id": "417c84fc-8b18-43df-a308-ad52f6571e6f",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "f228d5f1-9995-428c-be02-55e6723c6299",
+      "reference_type": "sale",
+      "created_at": "2026-12-06T13:15:32.754Z",
+      "updated_at": "2026-12-06T13:15:32.754Z"
+    },
+    {
+      "id": "dd33a3e7-face-4c01-8cdc-21a58e534a3d",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale",
+      "quantity": -17,
+      "reference_id": "8ca4aedd-16ef-4512-92ae-804f455df6aa",
+      "reference_type": "sale",
+      "created_at": "2026-12-06T13:20:16.357Z",
+      "updated_at": "2026-12-06T13:20:16.357Z"
+    },
+    {
+      "id": "a6f3cc1d-e6f0-4c82-944f-d63a777a747b",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "f228d5f1-9995-428c-be02-55e6723c6299",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-06T13:21:28.098Z",
+      "updated_at": "2026-12-06T13:21:28.098Z"
+    },
+    {
+      "id": "2649d19f-dd1d-49fb-8491-80aed222962d",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale_reversal",
+      "quantity": 17,
+      "reference_id": "8ca4aedd-16ef-4512-92ae-804f455df6aa",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-06T13:23:48.089Z",
+      "updated_at": "2026-12-06T13:23:48.089Z"
+    },
+    {
+      "id": "1dfdb088-d6bb-4f7a-8d9e-915c507caf2e",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "8a177033-7b50-4776-a4b7-9809cdb16078",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-06T13:23:52.457Z",
+      "updated_at": "2026-12-06T13:23:52.457Z"
+    },
+    {
+      "id": "6c11816a-a8ac-44a4-9460-5a7b69b3562f",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "2af66e4b-ed6b-4269-a0ec-2fedfb2e73ea",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-06T13:23:56.077Z",
+      "updated_at": "2026-12-06T13:23:56.077Z"
+    },
+    {
+      "id": "22a13f6f-313e-4488-a55d-e3def79602bc",
+      "product_id": "c883f6e8-f066-4b9d-86f9-951e487d3127",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "5599be53-f04e-42ba-883c-4e50da2f54b4",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-06T13:23:59.356Z",
+      "updated_at": "2026-12-06T13:23:59.356Z"
+    },
+    {
+      "id": "b82bd613-3d12-4460-8ad4-442849a92096",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "58a22f2a-9847-4e15-8125-9aae7341eafc",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-06T13:24:02.335Z",
+      "updated_at": "2026-12-06T13:24:02.335Z"
+    },
+    {
+      "id": "93fde82c-6f17-4489-aad0-c42afa5b770c",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale",
+      "quantity": -9,
+      "reference_id": "62bde0d6-ce37-4c2e-94c1-f158e982adbb",
+      "reference_type": "sale",
+      "created_at": "2026-12-06T14:27:14.163Z",
+      "updated_at": "2026-12-06T14:27:14.163Z"
+    },
+    {
+      "id": "27fd2a3d-e7e0-4cd2-99e7-4ea1b0876ed0",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale_reversal",
+      "quantity": 9,
+      "reference_id": "62bde0d6-ce37-4c2e-94c1-f158e982adbb",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-19T10:06:20.333Z",
+      "updated_at": "2026-12-19T10:06:20.333Z"
+    },
+    {
+      "id": "42c8cb80-48bc-4e0b-938e-d0f5703d6622",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "99fa16c5-d6b4-4279-abe7-e6e1df1d1f1b",
+      "reference_type": "sale",
+      "created_at": "2026-12-19T10:08:35.846Z",
+      "updated_at": "2026-12-19T10:08:35.846Z"
+    },
+    {
+      "id": "430d7c12-2808-48d1-8917-a1b2eaac67a7",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale",
+      "quantity": -7,
+      "reference_id": "99fa16c5-d6b4-4279-abe7-e6e1df1d1f1b",
+      "reference_type": "sale",
+      "created_at": "2026-12-19T10:08:35.903Z",
+      "updated_at": "2026-12-19T10:08:35.903Z"
+    },
+    {
+      "id": "e3143cb6-6861-450b-9605-0862aa6fc05d",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "99fa16c5-d6b4-4279-abe7-e6e1df1d1f1b",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-19T10:19:21.299Z",
+      "updated_at": "2026-12-19T10:19:21.299Z"
+    },
+    {
+      "id": "3076d908-4aae-4277-8ef3-2bac03bfb96e",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale_reversal",
+      "quantity": 7,
+      "reference_id": "99fa16c5-d6b4-4279-abe7-e6e1df1d1f1b",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-19T10:19:21.344Z",
+      "updated_at": "2026-12-19T10:19:21.344Z"
+    },
+    {
+      "id": "0e41bca1-1c00-4345-a2f7-93ed38872be8",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale",
+      "quantity": -10,
+      "reference_id": "0926f990-0196-4fa9-8026-d5215d9a439a",
+      "reference_type": "sale",
+      "created_at": "2026-12-19T10:21:24.589Z",
+      "updated_at": "2026-12-19T10:21:24.589Z"
+    },
+    {
+      "id": "c79b5358-bb74-456a-a463-e0bc0740902c",
+      "product_id": "53ed9cd9-581d-410a-b0df-c7cee0269521",
+      "movement_type": "sale_reversal",
+      "quantity": 10,
+      "reference_id": "0926f990-0196-4fa9-8026-d5215d9a439a",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-19T10:22:20.584Z",
+      "updated_at": "2026-12-19T10:22:20.584Z"
+    },
+    {
+      "id": "6e2eef52-ddb5-4174-9788-d2faf2c9a1d5",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "635fd96a-de38-4e0b-a905-dd6f4416436e",
+      "reference_type": "sale",
+      "created_at": "2026-12-19T10:27:41.742Z",
+      "updated_at": "2026-12-19T10:27:41.742Z"
+    },
+    {
+      "id": "a70075d1-d6bb-419d-a945-4069279ce3d1",
+      "product_id": "26fc145e-5456-4b8d-8983-b5c400179fc5",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "635fd96a-de38-4e0b-a905-dd6f4416436e",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-19T10:30:53.780Z",
+      "updated_at": "2026-12-19T10:30:53.780Z"
+    },
+    {
+      "id": "bcd74415-3a54-4d95-add6-567c64d651bb",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale",
+      "quantity": -1,
+      "reference_id": "9060b574-20f2-4c4d-b293-1a0c5a884b5a",
+      "reference_type": "sale",
+      "created_at": "2026-12-19T10:40:45.330Z",
+      "updated_at": "2026-12-19T10:40:45.330Z"
+    },
+    {
+      "id": "e4839191-4270-446d-8bb2-c5507960e5dc",
+      "product_id": "9c944955-a00c-4c18-b178-29854fdf8da7",
+      "movement_type": "sale_reversal",
+      "quantity": 1,
+      "reference_id": "9060b574-20f2-4c4d-b293-1a0c5a884b5a",
+      "reference_type": "sale_reversal",
+      "created_at": "2026-12-19T10:42:25.710Z",
+      "updated_at": "2026-12-19T10:42:25.710Z"
+    }
+  ],
+  "sales": [],
+  "sale_items": [],
+  "purchases": [],
+  "purchase_items": [],
+  "payments": [],
+  "expenses": [],
+  "journal_entries": [
+    {
+      "id": "de7722c3-7ce6-408f-b44f-c59fb3e1fe35",
+      "entry_date": "2026-12-25",
+      "entry_number": "JE-01001",
+      "reference_type": "salary",
+      "reference_id": "712f059d-febf-4152-9408-76ddd9ca92aa",
+      "description": "Salary Paid (SAL-823053)",
+      "total_debit": 300,
+      "total_credit": 300,
+      "is_posted": true,
+      "created_at": "2026-12-25T10:00:23.087Z",
+      "updated_at": "2026-12-25T10:00:23.087Z"
+    }
+  ],
+  "journal_lines": [
+    {
+      "id": "db19aae7-9c3d-4a4d-a937-207225c87fdc",
+      "journal_entry_id": "de7722c3-7ce6-408f-b44f-c59fb3e1fe35",
+      "account_id": "af27b49e-007f-4d39-b08e-c7b3db5181c5",
+      "debit_amount": 300,
+      "credit_amount": 0,
+      "description": "Salary Paid (SAL-823053)",
+      "created_at": "2026-12-25T10:00:23.108Z",
+      "updated_at": "2026-12-25T10:00:23.108Z"
+    },
+    {
+      "id": "7b0866b4-8892-4c53-a49b-66c5d269c4ef",
+      "journal_entry_id": "de7722c3-7ce6-408f-b44f-c59fb3e1fe35",
+      "account_id": "a54141e0-7ef2-4ed9-ba69-21075d31b2de",
+      "debit_amount": 0,
+      "credit_amount": 300,
+      "description": "Salary Paid (SAL-823053)",
+      "created_at": "2026-12-25T10:00:23.152Z",
+      "updated_at": "2026-12-25T10:00:23.152Z"
+    }
+  ],
+  "salary_records": [
+    {
+      "id": "712f059d-febf-4152-9408-76ddd9ca92aa",
+      "employee_id": "c525d0a0-933e-48f6-9789-427cb535ef0d",
+      "salary_month": "2026-12-01",
+      "basic_salary": 500,
+      "advance_deduction": 200,
+      "net_salary": 300,
+      "paid_amount": 300,
+      "payment_date": "2026-12-25",
+      "payment_method": "upi",
+      "status": "paid",
+      "notes": "",
+      "receipt_number": "SAL-823053",
+      "created_at": "2026-12-25T10:00:23.056Z",
+      "updated_at": "2026-12-25T10:00:23.056Z"
+    }
+  ],
+  "audit_logs": [
+    {
+      "id": "c82bbfca-d775-44ec-aa13-ebd3de9becd0",
+      "action": "sync",
+      "table_name": "journal_entries",
+      "record_id": null,
+      "new_data": {
+        "summary": "Full ledger sync completed (1 sales, 0 purchases, 0 expenses, 0 payments)"
+      },
+      "created_at": "2026-12-19T09:54:31.122Z",
+      "updated_at": "2026-12-19T09:54:31.122Z"
+    },
+    {
+      "id": "50f31a07-d40c-400a-b8a5-a290f9762869",
+      "action": "delete",
+      "table_name": "sales",
+      "record_id": "62bde0d6-ce37-4c2e-94c1-f158e982adbb",
+      "new_data": {
+        "summary": "Deleted & reversed Sale KS-01001 (Rs.3557.25)"
+      },
+      "created_at": "2026-12-19T10:06:20.531Z",
+      "updated_at": "2026-12-19T10:06:20.531Z"
+    },
+    {
+      "id": "7c71a543-419c-4a51-a4c7-9ebfe81b33ef",
+      "action": "create",
+      "table_name": "sales",
+      "record_id": "99fa16c5-d6b4-4279-abe7-e6e1df1d1f1b",
+      "new_data": {
+        "summary": "Created Sale KS-01001 (Rs.5759.25, bank)"
+      },
+      "created_at": "2026-12-19T10:08:36.135Z",
+      "updated_at": "2026-12-19T10:08:36.135Z"
+    },
+    {
+      "id": "bac28a82-3588-4a82-af0d-455e67a484e6",
+      "action": "delete",
+      "table_name": "sales",
+      "record_id": "99fa16c5-d6b4-4279-abe7-e6e1df1d1f1b",
+      "new_data": {
+        "summary": "Deleted & reversed Sale KS-01001 (Rs.5759.25)"
+      },
+      "created_at": "2026-12-19T10:19:21.611Z",
+      "updated_at": "2026-12-19T10:19:21.611Z"
+    },
+    {
+      "id": "c268fbb1-575e-45bd-b78c-1dcbd2e1638e",
+      "action": "create",
+      "table_name": "sales",
+      "record_id": "0926f990-0196-4fa9-8026-d5215d9a439a",
+      "new_data": {
+        "summary": "Created Sale KS-01001 (Rs.11475.00, cash)"
+      },
+      "created_at": "2026-12-19T10:21:24.771Z",
+      "updated_at": "2026-12-19T10:21:24.771Z"
+    },
+    {
+      "id": "a6810f7e-5acc-4346-b3bc-5236893b2726",
+      "action": "delete",
+      "table_name": "sales",
+      "record_id": "0926f990-0196-4fa9-8026-d5215d9a439a",
+      "new_data": {
+        "summary": "Deleted & reversed Sale KS-01001 (Rs.11475.00)"
+      },
+      "created_at": "2026-12-19T10:22:20.809Z",
+      "updated_at": "2026-12-19T10:22:20.809Z"
+    },
+    {
+      "id": "5f9af4fd-04e2-4c91-9a3e-9974ad388181",
+      "action": "create",
+      "table_name": "sales",
+      "record_id": "635fd96a-de38-4e0b-a905-dd6f4416436e",
+      "new_data": {
+        "summary": "Created Sale KS-01001 (Rs.2850.00, cash)"
+      },
+      "created_at": "2026-12-19T10:27:41.940Z",
+      "updated_at": "2026-12-19T10:27:41.940Z"
+    },
+    {
+      "id": "ad27894f-6c88-437e-b044-9a50a557caf4",
+      "action": "update",
+      "table_name": "sales",
+      "record_id": "635fd96a-de38-4e0b-a905-dd6f4416436e",
+      "new_data": {
+        "summary": "Updated Sale KS-01001 (Total Rs.2850.00, Paid Rs.0.00)"
+      },
+      "created_at": "2026-12-19T10:30:38.865Z",
+      "updated_at": "2026-12-19T10:30:38.865Z"
+    },
+    {
+      "id": "b76047a4-6305-4b61-a514-b2725806b56c",
+      "action": "delete",
+      "table_name": "sales",
+      "record_id": "635fd96a-de38-4e0b-a905-dd6f4416436e",
+      "new_data": {
+        "summary": "Deleted & reversed Sale KS-01001 (Rs.2850.00)"
+      },
+      "created_at": "2026-12-19T10:30:53.983Z",
+      "updated_at": "2026-12-19T10:30:53.983Z"
+    },
+    {
+      "id": "290cc9ee-24a8-4002-a3b5-39b5b22318d9",
+      "action": "update",
+      "table_name": "cash_bank_entries",
+      "record_id": "e986a193-77e6-49a9-8493-697afadcf2c2",
+      "new_data": {
+        "summary": "Updated cash_opening ₹0"
+      },
+      "created_at": "2026-12-19T10:38:29.272Z",
+      "updated_at": "2026-12-19T10:38:29.272Z"
+    },
+    {
+      "id": "c9698164-3897-4409-8555-8f04bdfabede",
+      "action": "delete",
+      "table_name": "cash_bank_entries",
+      "record_id": "e986a193-77e6-49a9-8493-697afadcf2c2",
+      "new_data": {
+        "summary": "Deleted cash/bank entry e986a193-77e6-49a9-8493-697afadcf2c2"
+      },
+      "created_at": "2026-12-19T10:38:34.443Z",
+      "updated_at": "2026-12-19T10:38:34.443Z"
+    },
+    {
+      "id": "338357aa-3145-4ff0-bfaf-27676f476b99",
+      "action": "create",
+      "table_name": "sales",
+      "record_id": "9060b574-20f2-4c4d-b293-1a0c5a884b5a",
+      "new_data": {
+        "summary": "Created Sale KS-01001 (Rs.395.25, cash)"
+      },
+      "created_at": "2026-12-19T10:40:45.523Z",
+      "updated_at": "2026-12-19T10:40:45.523Z"
+    },
+    {
+      "id": "ab188d6f-8d8f-4f90-8120-d9888ea1ce1f",
+      "action": "delete",
+      "table_name": "sales",
+      "record_id": "9060b574-20f2-4c4d-b293-1a0c5a884b5a",
+      "new_data": {
+        "summary": "Deleted & reversed Sale KS-01001 (Rs.395.25)"
+      },
+      "created_at": "2026-12-19T10:42:25.904Z",
+      "updated_at": "2026-12-19T10:42:25.904Z"
+    },
+    {
+      "id": "205fc6e2-dde7-4e44-aa32-658ea72223f7",
+      "action": "create",
+      "table_name": "salary_records",
+      "record_id": "712f059d-febf-4152-9408-76ddd9ca92aa",
+      "new_data": {
+        "summary": "Salary 2026-12-01 paid ₹300 (SAL-823053)"
+      },
+      "created_at": "2026-12-25T10:00:23.195Z",
+      "updated_at": "2026-12-25T10:00:23.195Z"
+    }
+  ],
+  "bank_accounts": [],
+  "cash_bank_entries": []
+}

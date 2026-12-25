@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: khushi-sarees-erp
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /app/data
+      - key: AUTH_SECRET
+        generateValue: true
+    disk:
+      name: khushi-sarees-data
+      mountPath: /app/data
+      sizeGB: 1

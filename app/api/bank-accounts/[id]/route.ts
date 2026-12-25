@@ -1,0 +1,31 @@
+import { createClient } from '@/lib/supabase/server'
+import { NextResponse, NextRequest } from 'next/server'
+
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const supabase = await createClient()
+  const body = await req.json()
+  const { data, error } = await supabase
+    .from('bank_accounts')
+    .update({
+      bank_name: body.bank_name,
+      account_holder: body.account_holder,
+      account_number: body.account_number,
+      ifsc: body.ifsc,
+      upi_id: body.upi_id,
+      opening_balance: Number(body.opening_balance) || 0,
+    })
+    .eq('id', id)
+    .select()
+    .single()
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  return NextResponse.json(data)
+}
+
+export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const supabase = await createClient()
+  const { error } = await supabase.from('bank_accounts').delete().eq('id', id)
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  return NextResponse.json({ success: true })
+}
