@@ -25,6 +25,7 @@ import {
   MicOff,
   Zap,
   AlertTriangle,
+  MessageCircle,
 } from 'lucide-react'
 import Link from 'next/link'
 import { BrowserMultiFormatReader } from '@zxing/browser'
@@ -78,6 +79,7 @@ export default function NewSalePage() {
   ])
   const [saving, setSaving] = useState(false)
   const [autoSpeakBill, setAutoSpeakBill] = useState(true)
+  const [autoWhatsApp, setAutoWhatsApp] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -86,6 +88,8 @@ export default function NewSalePage() {
       if (saved !== null) setAutoSpeakBill(saved === '1')
       const sv = localStorage.getItem('khushi_scan_voice')
       if (sv !== null) setScanVoice(sv === '1')
+      const wa = localStorage.getItem('khushi_auto_whatsapp_bill')
+      if (wa !== null) setAutoWhatsApp(wa === '1')
     } catch {}
     Promise.all([
       fetch('/api/customers').then(r => r.json()),
@@ -496,8 +500,9 @@ export default function NewSalePage() {
     try {
       localStorage.setItem('khushi_auto_speak_bill', autoSpeakBill ? '1' : '0')
       localStorage.setItem('khushi_scan_voice', scanVoice ? '1' : '0')
+      localStorage.setItem('khushi_auto_whatsapp_bill', autoWhatsApp ? '1' : '0')
     } catch {}
-    router.push(`/sales/${created.id}`)
+    router.push(autoWhatsApp ? `/sales/${created.id}?whatsapp=1` : `/sales/${created.id}`)
   }
 
   return (
@@ -856,6 +861,17 @@ export default function NewSalePage() {
               />
               <Volume2 size={14} style={{ color: '#6B1A1A' }} />
               Speak bill voice announcement after generating bill
+            </label>
+
+            <label className="flex items-center gap-2 text-xs text-stone-700 cursor-pointer" style={{ marginBottom: 0 }}>
+              <input
+                type="checkbox"
+                style={{ width: 'auto' }}
+                checked={autoWhatsApp}
+                onChange={e => setAutoWhatsApp(e.target.checked)}
+              />
+              <MessageCircle size={14} className="text-green-600" />
+              Direct share bill to customer on WhatsApp after saving
             </label>
 
             <button type="submit" disabled={saving} className="btn-primary w-full mt-4" style={{ width: '100%' }}>

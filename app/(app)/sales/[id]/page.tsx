@@ -5,7 +5,8 @@ import Link from 'next/link'
 import JsBarcode from 'jsbarcode'
 import { formatCurrency, formatDate } from '@/lib/utils'
 import { downloadInvoicePDF, isCreditBill } from '@/components/InvoicePDF'
-import { ArrowLeft, Download, Printer, Receipt, Volume2, VolumeX, PhoneCall, Edit2, X } from 'lucide-react'
+import { buildWhatsAppBillMessage, getWhatsAppBillUrl } from '@/lib/whatsapp'
+import { ArrowLeft, Download, Printer, Receipt, Volume2, VolumeX, PhoneCall, Edit2, X, MessageCircle, Copy, Check } from 'lucide-react'
 
 function buildBillSpeechText(sale: any, settings: any, includeItems = false): string {
   const shopName = settings?.name || 'KHUSHI SAREES'
@@ -58,8 +59,11 @@ export default function SaleDetailPage() {
     notes: '',
   })
   const [savingEdit, setSavingEdit] = useState(false)
+  const [whatsappPhone, setWhatsappPhone] = useState('')
+  const [copiedBill, setCopiedBill] = useState(false)
   const barcodeRef = useRef<SVGSVGElement | null>(null)
   const autoSpokenRef = useRef(false)
+  const autoWaRef = useRef(false)
 
   useEffect(() => {
     try {
@@ -70,6 +74,7 @@ export default function SaleDetailPage() {
       .then(d => {
         setSale(d.sale)
         setSettings(d.settings)
+        if (d.sale?.customers?.phone) setWhatsappPhone(d.sale.customers.phone)
         setLoading(false)
       })
       .catch(() => setLoading(false))
@@ -100,6 +105,15 @@ export default function SaleDetailPage() {
     if (autoSpeak && !autoSpokenRef.current) {
       autoSpokenRef.current = true
       speakBill(false)
+    }
+
+    if (!autoWaRef.current && typeof window !== 'undefined') {
+      const sp = new URLSearchParams(window.location.search)
+      if (sp.get('whatsapp') === '1') {
+        autoWaRef.current = true
+        const url = getWhatsAppBillUrl(sale, settings, sale.customers?.phone)
+        window.open(url, '_blank', 'noopener,noreferrer')
+      }
     }
   }, [sale, autoSpeak])
 
@@ -194,6 +208,59 @@ export default function SaleDetailPage() {
           <button onClick={() => window.print()} className="btn-secondary flex items-center gap-2 text-sm">
             <Printer size={15} /> Print
           </button>
+          <a
+            href={getWhatsAppBillUrl(sale, settings, whatsappPhone)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm px-4 py-2 rounded-md font-semibold text-white shadow-sm"
+            style={{ background: '#16A34A' }}
+          >
+            <MessageCircle size={15} /> Send on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      {/* Direct WhatsApp Billing Card */}
+      <div className="card p-4 space-y-2.5 print:hidden" style={{ borderLeft: '4px solid #16A34A' }}>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <MessageCircle size={18} className="text-green-600 flex-shrink-0" />
+            <div>
+              <h2 className="text-sm font-bold text-green-800">Direct WhatsApp Billing</h2>
+              <p className="text-xs text-stone-500">Share this itemized bill{credit ? ' + UPI payment instructions' : ''} directly to the customer on WhatsApp</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              type="tel"
+              value={whatsappPhone}
+              onChange={e => setWhatsappPhone(e.target.value)}
+              placeholder="Customer WhatsApp (10 digits)"
+              className="sm:w-52 text-xs"
+            />
+            <a
+              href={getWhatsAppBillUrl(sale, settings, whatsappPhone)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white flex items-center gap-1.5"
+              style={{ background: '#16A34A' }}
+            >
+              <MessageCircle size={14} /> Send Bill Now
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                const msg = buildWhatsAppBillMessage(sale, settings, typeof window !== 'undefined' ? window.location.origin : '')
+                navigator.clipboard?.writeText(msg)
+                setCopiedBill(true)
+                setTimeout(() => setCopiedBill(false), 2000)
+              }}
+              className="btn-secondary text-xs flex items-center gap-1.5"
+            >
+              {copiedBill ? <Check size={14} className="text-green-600" /> : <Copy size={14} />}
+              {copiedBill ? 'Copied!' : 'Copy Bill'}
+            </button>
+          </div>
         </div>
       </div>
 
