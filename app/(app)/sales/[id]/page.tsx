@@ -310,7 +310,7 @@ export default function SaleDetailPage() {
         {/* Maroon + Gold Shop Banner */}
         <div className="px-8 py-6 text-white flex flex-col sm:flex-row justify-between gap-4" style={{ background: '#6B1A1A', borderBottom: '4px solid #D4AF37' }}>
           <div className="flex items-start gap-4">
-            <img src="/logo.png" alt="KHUSHI SAREES" className="w-16 h-16 rounded-xl object-contain bg-white p-1 flex-shrink-0 border" style={{ borderColor: '#D4AF37' }} />
+            <img src="/logo.png" alt="KHUSHI SAREES" className="w-24 h-16 rounded-xl object-contain bg-[#FAF5EB] p-1 flex-shrink-0 border" style={{ borderColor: '#D4AF37' }} />
             <div>
               <h1 className="text-2xl font-bold tracking-wide">{settings?.name || 'KHUSHI SAREES'}</h1>
               <p className="text-sm text-amber-100 mt-1">

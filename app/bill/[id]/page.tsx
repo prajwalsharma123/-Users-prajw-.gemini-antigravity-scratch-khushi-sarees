@@ -78,7 +78,7 @@ export default function PublicCustomerBillPage() {
         {/* Top Action Bar (PDF / Print / Contact) */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 print:hidden">
           <div className="flex items-center gap-2.5">
-            <img src="/logo.png" alt={shopName} className="w-10 h-8 rounded object-contain bg-white p-0.5 border border-[#D4AF37]" />
+            <img src="/logo.png" alt={shopName} className="w-14 h-9 rounded object-contain bg-[#FAF5EB] p-0.5 border border-[#D4AF37]" />
             <div>
               <div className="text-sm font-bold" style={{ color: '#6B1A1A' }}>{shopName}</div>
               <div className="text-[11px] text-stone-500">Customer Bill &amp; Purchase History</div>
@@ -101,7 +101,7 @@ export default function PublicCustomerBillPage() {
         <div className="card overflow-hidden">
           <div className="px-6 py-5 text-white flex flex-col sm:flex-row justify-between gap-4" style={{ background: '#6B1A1A', borderBottom: '4px solid #D4AF37' }}>
             <div className="flex items-start gap-3">
-              <img src="/logo.png" alt={shopName} className="w-14 h-12 rounded-lg object-contain bg-white p-1 flex-shrink-0 border" style={{ borderColor: '#D4AF37' }} />
+              <img src="/logo.png" alt={shopName} className="w-24 h-16 rounded-lg object-contain bg-[#FAF5EB] p-1 flex-shrink-0 border" style={{ borderColor: '#D4AF37' }} />
               <div>
                 <h1 className="text-xl font-bold tracking-wide">{shopName}</h1>
                 <p className="text-xs text-amber-100 mt-0.5">{shopAddress}</p>

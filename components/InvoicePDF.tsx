@@ -75,7 +75,13 @@ export async function downloadInvoicePDF(sale: any, settings: any, format: 'a4' 
     const height = Math.max(240, (credit ? 215 : 160) + itemCount * 11)
     const doc = new jsPDF({ unit: 'mm', format: [80, height] })
 
-    let y = 9
+    let y = 6
+    if (logoImg) {
+      doc.addImage(logoImg, 'PNG', 26, y, 28, 18)
+      y += 21
+    } else {
+      y += 3
+    }
     doc.setFontSize(13)
     doc.setFont('helvetica', 'bold')
     doc.text(shopName, 40, y, { align: 'center' })
@@ -182,11 +188,11 @@ export async function downloadInvoicePDF(sale: any, settings: any, format: 'a4' 
   doc.setFillColor(212, 175, 55)
   doc.rect(0, 34, 210, 1.5, 'F')
 
-  const textX = logoImg ? 38 : 14
+  const textX = logoImg ? 45 : 14
   if (logoImg) {
-    doc.setFillColor(255, 255, 255)
-    doc.roundedRect(14, 5, 20, 20, 2, 2, 'F')
-    doc.addImage(logoImg, 'PNG', 15, 6, 18, 18)
+    doc.setFillColor(250, 245, 235)
+    doc.roundedRect(12, 6, 30, 20, 2, 2, 'F')
+    doc.addImage(logoImg, 'PNG', 13, 7, 28, 18)
   }
 
   doc.setTextColor(255, 255, 255)

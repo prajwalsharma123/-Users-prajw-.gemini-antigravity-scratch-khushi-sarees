@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import crypto from 'crypto'
+import { get, put } from '@vercel/blob'
 
 type Row = Record<string, any>
 type DBData = Record<string, Row[]>
@@ -165,6 +166,44 @@ function createInitialDB(): DBData {
   }
 }
 
+function normalizeDB(db: DBData): { db: DBData; changed: boolean } {
+  let changed = false
+  const extraCats = ['Dresses', 'Kurtis', 'Leggings', 'Pants', 'T-Shirts']
+  if (Array.isArray(db.categories)) {
+    const existingNames = new Set(db.categories.map(c => String(c.name).toLowerCase()))
+    for (const name of extraCats) {
+      if (!existingNames.has(name.toLowerCase())) {
+        db.categories.push({ id: crypto.randomUUID(), name, description: null, created_at: new Date().toISOString() })
+        changed = true
+      }
+    }
+  }
+  if (Array.isArray(db.business_settings) && db.business_settings[0]) {
+    const bs = db.business_settings[0]
+    if (!bs.address || bs.address === 'Main Market') {
+      bs.address = 'Main Road, Kothur'
+      bs.city = bs.city || 'Hyderabad'
+      bs.state = bs.state || 'Telangana'
+      changed = true
+    }
+    if (!bs.services) {
+      bs.services = 'Silk, Banarasi, Kanjivaram & Designer Sarees, Dresses, Kurtis, Leggings, Pants & T-Shirts'
+      changed = true
+    }
+    if (!bs.motto) {
+      bs.motto = 'We Are Always Here For You — Quality Fashion & Trusted Value'
+      changed = true
+    }
+    if (!bs.phone) {
+      bs.phone = '9010235773'
+      changed = true
+    }
+  }
+  if (!Array.isArray(db.bank_accounts)) { db.bank_accounts = []; changed = true }
+  if (!Array.isArray(db.cash_bank_entries)) { db.cash_bank_entries = []; changed = true }
+  return { db, changed }
+}
+
 function loadDB(): DBData {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true })
@@ -179,46 +218,9 @@ function loadDB(): DBData {
     }
   }
   const raw = fs.readFileSync(DB_FILE, 'utf-8').replace(/^\uFEFF/, '')
-  const db = JSON.parse(raw) as DBData
-  // Ensure newly added garment categories exist in existing local DBs
-  const extraCats = ['Dresses', 'Kurtis', 'Leggings', 'Pants', 'T-Shirts']
-  if (Array.isArray(db.categories)) {
-    const existingNames = new Set(db.categories.map(c => String(c.name).toLowerCase()))
-    let changed = false
-    for (const name of extraCats) {
-      if (!existingNames.has(name.toLowerCase())) {
-        db.categories.push({ id: crypto.randomUUID(), name, description: null, created_at: new Date().toISOString() })
-        changed = true
-      }
-    }
-    if (changed) saveDB(db)
-  }
-  // Ensure business_settings has Kothur Hyderabad address, services & motto defaults
-  if (Array.isArray(db.business_settings) && db.business_settings[0]) {
-    const bs = db.business_settings[0]
-    let bsChanged = false
-    if (!bs.address || bs.address === 'Main Market') {
-      bs.address = 'Main Road, Kothur'
-      bs.city = bs.city || 'Hyderabad'
-      bs.state = bs.state || 'Telangana'
-      bsChanged = true
-    }
-    if (!bs.services) {
-      bs.services = 'Silk, Banarasi, Kanjivaram & Designer Sarees, Dresses, Kurtis, Leggings, Pants & T-Shirts'
-      bsChanged = true
-    }
-    if (!bs.motto) {
-      bs.motto = 'We Are Always Here For You — Quality Fashion & Trusted Value'
-      bsChanged = true
-    }
-    if (!bs.phone) {
-      bs.phone = '9010235773'
-      bsChanged = true
-    }
-    if (bsChanged) saveDB(db)
-  }
-  if (!Array.isArray(db.bank_accounts)) { db.bank_accounts = []; saveDB(db) }
-  if (!Array.isArray(db.cash_bank_entries)) { db.cash_bank_entries = []; saveDB(db) }
+  const parsed = JSON.parse(raw) as DBData
+  const { db, changed } = normalizeDB(parsed)
+  if (changed) saveDB(db)
   return db
 }
 
@@ -229,6 +231,49 @@ function saveDB(db: DBData) {
   const tmp = DB_FILE + '.tmp'
   fs.writeFileSync(tmp, JSON.stringify(db, null, 2), 'utf-8')
   fs.renameSync(tmp, DB_FILE)
+}
+
+const BLOB_KEY = 'erp-db.json'
+
+async function loadDBAsync(): Promise<DBData> {
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    try {
+      const res = await get(BLOB_KEY, { access: 'private', useCache: false })
+      if (res && res.statusCode === 200 && res.stream) {
+        const raw = (await new Response(res.stream).text()).replace(/^\uFEFF/, '')
+        const parsed = JSON.parse(raw) as DBData
+        const { db, changed } = normalizeDB(parsed)
+        if (changed) await saveDBAsync(db)
+        return db
+      }
+    } catch {
+      // If blob does not exist yet or transient error, seed from local/initial
+    }
+    let seed: DBData
+    if (fs.existsSync(SEED_DB_FILE)) {
+      const raw = fs.readFileSync(SEED_DB_FILE, 'utf-8').replace(/^\uFEFF/, '')
+      seed = normalizeDB(JSON.parse(raw) as DBData).db
+    } else {
+      seed = createInitialDB()
+    }
+    await saveDBAsync(seed)
+    return seed
+  }
+  return loadDB()
+}
+
+async function saveDBAsync(db: DBData): Promise<void> {
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    await put(BLOB_KEY, JSON.stringify(db, null, 2), {
+      access: 'private',
+      allowOverwrite: true,
+      addRandomSuffix: false,
+      contentType: 'application/json',
+      cacheControlMaxAge: 0,
+    })
+    return
+  }
+  saveDB(db)
 }
 
 function applyDefaults(table: string, row: Row): Row {
@@ -449,15 +494,15 @@ class LocalQueryBuilder<T = Row[]> implements PromiseLike<QueryResult<T>> {
     return this as unknown as LocalQueryBuilder<Row>
   }
 
-  private execute(): QueryResult<T> {
+  private async execute(): Promise<QueryResult<T>> {
     try {
-      const db = loadDB()
+      const db = await loadDBAsync()
       if (!db[this.table]) db[this.table] = []
 
       if (this.mode === 'insert') {
         const inserted = (this.payload as Row[]).map(r => applyDefaults(this.table, r))
         db[this.table].push(...inserted)
-        saveDB(db)
+        await saveDBAsync(db)
         const hydrated = inserted.map(r => hydrateRow(db, this.table, r, this.selectExpr))
         if (this.wantSingle) return { data: (hydrated[0] ?? null) as T, error: null }
         return { data: hydrated as unknown as T, error: null }
@@ -474,7 +519,7 @@ class LocalQueryBuilder<T = Row[]> implements PromiseLike<QueryResult<T>> {
           }
           return row
         })
-        saveDB(db)
+        await saveDBAsync(db)
         const hydrated = updated.map(r => hydrateRow(db, this.table, r, this.selectExpr))
         if (this.wantSingle) {
           if (hydrated.length === 0) return { data: null, error: { message: 'Record not found' } }
@@ -499,7 +544,7 @@ class LocalQueryBuilder<T = Row[]> implements PromiseLike<QueryResult<T>> {
         if (this.table === 'purchases' && deletedIds.length > 0) {
           db.purchase_items = (db.purchase_items || []).filter(i => !deletedIds.includes(i.purchase_id))
         }
-        saveDB(db)
+        await saveDBAsync(db)
         return { data: null as unknown as T, error: null }
       }
 
