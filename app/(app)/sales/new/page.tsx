@@ -59,6 +59,7 @@ export default function NewSalePage() {
   const [saleDate, setSaleDate] = useState(new Date().toISOString().split('T')[0])
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cash')
   const [paidAmount, setPaidAmount] = useState<string>('')
+  const [promisedPaymentDate, setPromisedPaymentDate] = useState<string>('')
   const [notes, setNotes] = useState('')
   const [scanCode, setScanCode] = useState('')
   const [lastScanned, setLastScanned] = useState<Product | null>(null)
@@ -483,6 +484,7 @@ export default function NewSalePage() {
         paid_amount: effectivePaid,
         discount_amount: totalDiscount,
         gst_amount: totalGst,
+        promised_payment_date: promisedPaymentDate || null,
         notes,
         items: validItems,
       }),
@@ -825,6 +827,17 @@ export default function NewSalePage() {
               />
               <p className="text-xs text-stone-400 mt-1">Leave blank for full payment (unless Credit is selected)</p>
             </div>
+            {(paymentMethod === 'credit' || outstanding > 0) && (
+              <div>
+                <label>Promised Payment Date (Customer Will Pay On)</label>
+                <input
+                  type="date"
+                  value={promisedPaymentDate}
+                  onChange={e => setPromisedPaymentDate(e.target.value)}
+                />
+                <p className="text-xs text-stone-400 mt-1">Included in credit bill &amp; WhatsApp/SMS payment reminders</p>
+              </div>
+            )}
             <div>
               <label>Notes</label>
               <textarea rows={3} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Delivery remarks, gift wrapping, etc." />

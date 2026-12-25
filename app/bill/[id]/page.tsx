@@ -94,6 +94,11 @@ export default function PublicCustomerBillPage() {
             <button onClick={() => window.print()} className="btn-secondary flex items-center gap-1.5 text-xs sm:text-sm">
               <Printer size={15} /> Print
             </button>
+            {sale.customer_id && (
+              <Link href={`/account/${sale.customer_id}`} className="btn-secondary flex items-center gap-1.5 text-xs sm:text-sm">
+                <FileText size={15} /> Full Account &amp; Balance
+              </Link>
+            )}
           </div>
         </div>
 
@@ -132,6 +137,11 @@ export default function PublicCustomerBillPage() {
               <div className="text-xs space-y-1 text-center sm:text-left">
                 <div className="font-bold text-sm" style={{ color: '#6B1A1A' }}>
                   Balance Due: {formatCurrency(sale.outstanding_amount || sale.total_amount)}
+                  {sale.promised_payment_date && (
+                    <span className="ml-2 text-xs font-semibold text-amber-800">
+                      (Promised Date: {formatDate(sale.promised_payment_date)})
+                    </span>
+                  )}
                 </div>
                 <p className="text-stone-600">
                   Scan this PhonePe / UPI QR code to pay anytime. Please share your payment screenshot on WhatsApp <strong>{shopPhone}</strong> with Invoice <strong>{sale.invoice_number}</strong>.

@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const supabase = await createClient()
   const body = await req.json()
-  const { items, customer_id, payment_method, paid_amount, notes, discount_amount, gst_amount, sale_date } = body
+  const { items, customer_id, payment_method, paid_amount, notes, discount_amount, gst_amount, sale_date, promised_payment_date } = body
 
   // Calculate totals accurately from line items
   const subtotal = items.reduce((s: number, i: any) => s + (Number(i.quantity) * Number(i.unit_price)), 0)
@@ -52,6 +52,7 @@ export async function POST(req: NextRequest) {
     outstanding_amount,
     payment_method,
     payment_status,
+    promised_payment_date: promised_payment_date || null,
     notes,
   }).select().single()
 

@@ -3,7 +3,13 @@ import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { Customer, Sale, Expense } from '@/lib/types'
 import { formatCurrency, formatDate } from '@/lib/utils'
-import { ArrowLeft, Phone, MapPin, Mail, AlertCircle, CreditCard, ShoppingBag, Wallet } from 'lucide-react'
+import { ArrowLeft, Phone, MapPin, Mail, AlertCircle, CreditCard, ShoppingBag, Wallet, MessageCircle, MessageSquare, CalendarClock, Share2 } from 'lucide-react'
+import {
+  buildCreditReminderMessage,
+  buildPaymentReceivedMessage,
+  getSmsUrl,
+  getWhatsAppUrl,
+} from '@/lib/whatsapp'
 import Link from 'next/link'
 
 interface Payment {
@@ -29,15 +35,41 @@ export default function CustomerDetailPage() {
   const [payForm, setPayForm] = useState({ amount: '', payment_method: 'cash', notes: '', payment_date: new Date().toISOString().split('T')[0] })
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [settings, setSettings] = useState<any>(null)
+  const [promisedDate, setPromisedDate] = useState('')
+  const [savingPromise, setSavingPromise] = useState(false)
+  const [lastPaymentReceipt, setLastPaymentReceipt] = useState<{
+    amount: number
+    newBalance: number
+    date: string
+    method: string
+  } | null>(null)
 
-  useEffect(() => { fetchData() }, [id])
+  useEffect(() => {
+    fetchData()
+    fetch('/api/settings').then(r => r.json()).then(s => setSettings(s)).catch(() => {})
+  }, [id])
 
   async function fetchData() {
     setLoading(true)
     const res = await fetch(`/api/customers/${id}`)
     const d = await res.json()
     setData(d)
+    if (d?.customer?.promised_payment_date) {
+      setPromisedDate(d.customer.promised_payment_date)
+    }
     setLoading(false)
+  }
+
+  async function handleSavePromisedDate() {
+    setSavingPromise(true)
+    await fetch(`/api/customers/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ promised_payment_date: promisedDate || null }),
+    })
+    setSavingPromise(false)
+    fetchData()
   }
 
   async function handlePayment(e: React.FormEvent) {
@@ -64,6 +96,14 @@ export default function CustomerDetailPage() {
       setSaving(false)
       return
     }
+    const amt = parseFloat(payForm.amount)
+    const newBal = Math.max(0, Number(data.customer.current_balance || 0) - amt)
+    setLastPaymentReceipt({
+      amount: amt,
+      newBalance: newBal,
+      date: payForm.payment_date,
+      method: payForm.payment_method,
+    })
     setShowPayModal(false)
     setPayForm({ amount: '', payment_method: 'cash', notes: '', payment_date: new Date().toISOString().split('T')[0] })
     fetchData()
@@ -81,6 +121,38 @@ export default function CustomerDetailPage() {
       <Link href="/customers" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-4">
         <ArrowLeft size={14} /> Back to Customers
       </Link>
+
+      {lastPaymentReceipt && (
+        <div className="mb-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs text-emerald-900">
+            <strong>Payment of {formatCurrency(lastPaymentReceipt.amount)} recorded!</strong> New balance: {formatCurrency(lastPaymentReceipt.newBalance)}. Notify {customer.name} now:
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(() => {
+              const origin = typeof window !== 'undefined' ? window.location.origin : ''
+              const msg = buildPaymentReceivedMessage(
+                customer,
+                lastPaymentReceipt.amount,
+                lastPaymentReceipt.newBalance,
+                lastPaymentReceipt.date,
+                lastPaymentReceipt.method,
+                settings,
+                origin
+              )
+              return (
+                <>
+                  <a href={getWhatsAppUrl(customer.phone, msg)} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white flex items-center gap-1.5" style={{ background: '#16A34A' }}>
+                    <MessageCircle size={13} /> Send Receipt (WhatsApp)
+                  </a>
+                  <a href={getSmsUrl(customer.phone, msg)} className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-emerald-300 text-emerald-800 flex items-center gap-1.5">
+                    <MessageSquare size={13} /> Send Receipt (SMS)
+                  </a>
+                </>
+              )
+            })()}
+          </div>
+        </div>
+      )}
 
       {/* Customer Info Card */}
       <div className="card p-5 mb-6">
@@ -139,6 +211,58 @@ export default function CustomerDetailPage() {
           <div>
             <div className="text-xs text-gray-500">Total Invoices</div>
             <div className="text-lg font-bold text-gray-700">{sales.length}</div>
+          </div>
+        </div>
+
+        {/* Credit Reminder, Promised Payment Date & Customer Account Share */}
+        <div className="mt-4 pt-4 border-t border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <CalendarClock size={15} style={{ color: '#6B1A1A' }} />
+            <span className="text-xs font-medium text-gray-600">Promised Payment Date:</span>
+            <input
+              type="date"
+              value={promisedDate}
+              onChange={e => setPromisedDate(e.target.value)}
+              className="w-40 text-xs"
+            />
+            <button
+              type="button"
+              onClick={handleSavePromisedDate}
+              disabled={savingPromise}
+              className="btn-secondary text-xs py-1.5 px-3"
+            >
+              {savingPromise ? 'Saving…' : 'Save Date'}
+            </button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(() => {
+              const origin = typeof window !== 'undefined' ? window.location.origin : ''
+              const reminderMsg = buildCreditReminderMessage(
+                customer,
+                customer.current_balance || 0,
+                promisedDate || (customer as any).promised_payment_date,
+                settings,
+                origin
+              )
+              const acctMsg = `Namaste ${customer.name}, view all your KHUSHI SAREES bills, PDFs, paid history & balance here: ${origin}/account/${customer.id}`
+              return (
+                <>
+                  <a href={getWhatsAppUrl(customer.phone, acctMsg)} target="_blank" rel="noopener noreferrer" className="btn-secondary text-xs flex items-center gap-1.5">
+                    <Share2 size={13} /> Share Account Link
+                  </a>
+                  {(customer.current_balance || 0) > 0 && (
+                    <>
+                      <a href={getWhatsAppUrl(customer.phone, reminderMsg)} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white flex items-center gap-1.5" style={{ background: '#16A34A' }}>
+                        <MessageCircle size={13} /> Reminder (WhatsApp)
+                      </a>
+                      <a href={getSmsUrl(customer.phone, reminderMsg)} className="btn-secondary text-xs flex items-center gap-1.5">
+                        <MessageSquare size={13} /> Reminder (SMS)
+                      </a>
+                    </>
+                  )}
+                </>
+              )
+            })()}
           </div>
         </div>
       </div>

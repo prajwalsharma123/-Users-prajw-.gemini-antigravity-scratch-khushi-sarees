@@ -7,7 +7,9 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname
   const isAuthPage = path.startsWith('/login')
   const isPublicCustomerPortal =
-    path.startsWith('/bill') || /\.(png|jpg|jpeg|svg|ico|webp)$/i.test(path)
+    path.startsWith('/bill') ||
+    path.startsWith('/account') ||
+    /\.(png|jpg|jpeg|svg|ico|webp)$/i.test(path)
 
   if (isPublicCustomerPortal) {
     return NextResponse.next()

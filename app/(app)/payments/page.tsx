@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react'
 import { Customer, Supplier } from '@/lib/types'
 import { formatCurrency, formatDate } from '@/lib/utils'
-import { Plus, Wallet, X, Trash2 } from 'lucide-react'
+import { Plus, Wallet, X, Trash2, MessageCircle, MessageSquare } from 'lucide-react'
+import { buildPaymentReceivedMessage, getSmsUrl, getWhatsAppUrl } from '@/lib/whatsapp'
 
 export default function PaymentsPage() {
   const [payments, setPayments] = useState<any[]>([])
@@ -21,17 +22,27 @@ export default function PaymentsPage() {
     notes: '',
   })
   const [saving, setSaving] = useState(false)
+  const [settings, setSettings] = useState<any>(null)
+  const [lastReceipt, setLastReceipt] = useState<{
+    customer: Customer
+    amount: number
+    newBalance: number
+    date: string
+    method: string
+  } | null>(null)
 
   async function loadAll() {
     setLoading(true)
-    const [p, c, s] = await Promise.all([
+    const [p, c, s, st] = await Promise.all([
       fetch('/api/payments').then(r => r.json()),
       fetch('/api/customers').then(r => r.json()),
       fetch('/api/suppliers').then(r => r.json()),
+      fetch('/api/settings').then(r => r.json()).catch(() => null),
     ])
     setPayments(Array.isArray(p) ? p : [])
     setCustomers(Array.isArray(c) ? c : [])
     setSuppliers(Array.isArray(s) ? s : [])
+    setSettings(st)
     setLoading(false)
   }
 
@@ -58,6 +69,19 @@ export default function PaymentsPage() {
     })
     setSaving(false)
     if (res.ok) {
+      const amt = parseFloat(form.amount) || 0
+      if (form.payment_type === 'received' && form.customer_id) {
+        const cust = customers.find(c => c.id === form.customer_id)
+        if (cust) {
+          setLastReceipt({
+            customer: cust,
+            amount: amt,
+            newBalance: Math.max(0, Number(cust.current_balance || 0) - amt),
+            date: form.payment_date,
+            method: form.payment_method,
+          })
+        }
+      }
       setShowModal(false)
       setForm(f => ({ ...f, amount: '', notes: '' }))
       loadAll()
@@ -79,6 +103,39 @@ export default function PaymentsPage() {
           <Plus size={16} /> Record Payment
         </button>
       </div>
+
+      {lastReceipt && (
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs text-emerald-900">
+            <strong>Payment of {formatCurrency(lastReceipt.amount)} received from {lastReceipt.customer.name}!</strong> Remaining Balance: {formatCurrency(lastReceipt.newBalance)}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(() => {
+              const origin = typeof window !== 'undefined' ? window.location.origin : ''
+              const msg = buildPaymentReceivedMessage(
+                lastReceipt.customer,
+                lastReceipt.amount,
+                lastReceipt.newBalance,
+                lastReceipt.date,
+                lastReceipt.method,
+                settings,
+                origin
+              )
+              return (
+                <>
+                  <a href={getWhatsAppUrl(lastReceipt.customer.phone, msg)} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white flex items-center gap-1.5" style={{ background: '#16A34A' }}>
+                    <MessageCircle size={13} /> Send Receipt (WhatsApp)
+                  </a>
+                  <a href={getSmsUrl(lastReceipt.customer.phone, msg)} className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-emerald-300 text-emerald-800 flex items-center gap-1.5">
+                    <MessageSquare size={13} /> Send Receipt (SMS)
+                  </a>
+                  <button type="button" onClick={() => setLastReceipt(null)} className="p-1 text-emerald-700"><X size={14} /></button>
+                </>
+              )
+            })()}
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="stat-card" style={{ borderLeft: '4px solid #16A34A' }}>

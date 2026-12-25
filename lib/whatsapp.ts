@@ -9,6 +9,18 @@ export function formatWhatsAppPhone(raw?: string | null): string {
   return digits
 }
 
+export function getSmsUrl(phone: string | null | undefined, message: string): string {
+  const formatted = formatWhatsAppPhone(phone)
+  const target = formatted ? `+${formatted}` : ''
+  return `sms:${target}?body=${encodeURIComponent(message)}`
+}
+
+export function getWhatsAppUrl(phone: string | null | undefined, message: string): string {
+  const formatted = formatWhatsAppPhone(phone)
+  const encoded = encodeURIComponent(message)
+  return formatted ? `https://wa.me/${formatted}?text=${encoded}` : `https://wa.me/?text=${encoded}`
+}
+
 export function buildWhatsAppBillMessage(sale: any, settings: any, originUrl?: string): string {
   const shopName = settings?.name || 'KHUSHI SAREES'
   const addr = [settings?.address || 'Main Road, Kothur', settings?.city || 'Hyderabad'].filter(Boolean).join(', ')
@@ -45,13 +57,19 @@ export function buildWhatsAppBillMessage(sale: any, settings: any, originUrl?: s
   const due = Number(sale.outstanding_amount || 0)
   if (credit || due > 0) {
     lines.push(`*Balance Due: ₹${due.toFixed(2)}*`)
+    if (sale.promised_payment_date) {
+      lines.push(`*Promised Payment Date:* ${sale.promised_payment_date}`)
+    }
     lines.push(``)
     lines.push(`_Credit Policy:_ Please pay via the UPI QR code on the bill and share the payment screenshot on *${carePhone}* with Invoice *${sale.invoice_number}*.`)
   }
 
   if (originUrl) {
     lines.push(``)
-    lines.push(`View Bill, PDF & All Purchases: ${originUrl}/bill/${sale.id}`)
+    lines.push(`View Bill & PDF: ${originUrl}/bill/${sale.id}`)
+    if (sale.customer_id) {
+      lines.push(`View Full Account & Balance: ${originUrl}/account/${sale.customer_id}`)
+    }
   }
 
   lines.push(``)
@@ -62,7 +80,59 @@ export function buildWhatsAppBillMessage(sale: any, settings: any, originUrl?: s
 export function getWhatsAppBillUrl(sale: any, settings: any, phoneOverride?: string): string {
   const origin = typeof window !== 'undefined' ? window.location.origin : ''
   const msg = buildWhatsAppBillMessage(sale, settings, origin)
-  const phone = formatWhatsAppPhone(phoneOverride ?? sale?.customers?.phone)
-  const encoded = encodeURIComponent(msg)
-  return phone ? `https://wa.me/${phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`
+  return getWhatsAppUrl(phoneOverride ?? sale?.customers?.phone, msg)
+}
+
+export function buildCreditReminderMessage(
+  customer: { id: string; name: string; phone?: string | null },
+  balanceDue: number,
+  promisedDate: string | null | undefined,
+  settings: any,
+  originUrl?: string
+): string {
+  const shopName = settings?.name || 'KHUSHI SAREES'
+  const carePhone = settings?.phone || '9010235773'
+  const lines = [
+    `Namaste *${customer.name}*,`,
+    `Friendly payment reminder from *${shopName}* (Main Road, Kothur, Hyderabad).`,
+    ``,
+    `*Pending Balance:* ₹${Number(balanceDue || 0).toFixed(2)}`,
+  ]
+  if (promisedDate) {
+    lines.push(`*Promised Payment Date:* ${promisedDate} (as discussed, payment is scheduled for this date)`)
+  }
+  lines.push(
+    ``,
+    `You can view all your bills, PDFs, paid history & UPI QR here:`,
+    originUrl ? `${originUrl}/account/${customer.id}` : '',
+    ``,
+    `Please share your payment screenshot on *${carePhone}* after paying. Thank you!`
+  )
+  return lines.filter((l, i, arr) => !(l === '' && arr[i - 1] === '')).join('\n')
+}
+
+export function buildPaymentReceivedMessage(
+  customer: { id?: string; name: string; phone?: string | null },
+  amountPaid: number,
+  newBalance: number,
+  paymentDate: string,
+  paymentMethod: string,
+  settings: any,
+  originUrl?: string
+): string {
+  const shopName = settings?.name || 'KHUSHI SAREES'
+  const carePhone = settings?.phone || '9010235773'
+  const lines = [
+    `Namaste *${customer.name}*,`,
+    `Payment Received by *${shopName}*!`,
+    ``,
+    `*Amount Paid:* ₹${Number(amountPaid || 0).toFixed(2)} (${String(paymentMethod || 'cash').toUpperCase()})`,
+    `*Date:* ${paymentDate}`,
+    `*Remaining Balance:* ₹${Math.max(0, Number(newBalance || 0)).toFixed(2)}`,
+  ]
+  if (originUrl && customer.id) {
+    lines.push(``, `View Updated Account & Bills: ${originUrl}/account/${customer.id}`)
+  }
+  lines.push(``, `Customer Care: ${carePhone}. Thank you for shopping with *${shopName}*!`)
+  return lines.join('\n')
 }
