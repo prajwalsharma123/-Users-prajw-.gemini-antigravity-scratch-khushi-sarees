@@ -5,7 +5,10 @@ import crypto from 'crypto'
 type Row = Record<string, any>
 type DBData = Record<string, Row[]>
 
-const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), 'data')
+const SEED_DB_FILE = path.join(process.cwd(), 'data', 'erp-db.json')
+const DATA_DIR =
+  process.env.DATA_DIR ||
+  (process.env.VERCEL ? '/tmp/khushi-sarees-data' : path.join(process.cwd(), 'data'))
 const DB_FILE = path.join(DATA_DIR, 'erp-db.json')
 
 const RELATIONS: Record<string, Record<string, { table: string; localKey: string; foreignKey: string; many?: boolean }>> = {
@@ -167,9 +170,13 @@ function loadDB(): DBData {
     fs.mkdirSync(DATA_DIR, { recursive: true })
   }
   if (!fs.existsSync(DB_FILE)) {
-    const initial = createInitialDB()
-    saveDB(initial)
-    return initial
+    if (DB_FILE !== SEED_DB_FILE && fs.existsSync(SEED_DB_FILE)) {
+      fs.copyFileSync(SEED_DB_FILE, DB_FILE)
+    } else {
+      const initial = createInitialDB()
+      saveDB(initial)
+      return initial
+    }
   }
   const raw = fs.readFileSync(DB_FILE, 'utf-8').replace(/^\uFEFF/, '')
   const db = JSON.parse(raw) as DBData
